@@ -1,0 +1,12 @@
+numpy==1.19.5
+opencv-python-headless==4.5.5.64
+pillow==8.4.0
+matplotlib==3.3.4
+
+notebook==6.4.10
+ipython<8
+tornado==6.1
+jinja2<3.1
+traitlets<5
+
+protobuf==3.19.6

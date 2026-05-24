@@ -1,0 +1,4 @@
+/* Hide the Inherited Members section on all pages */
+.inherited-members {
+    display: none !important;
+}

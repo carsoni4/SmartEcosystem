@@ -1,0 +1,95 @@
+## Build artifacts
+bin/
+obj/
+out/
+api/
+publish/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+_site/
+
+## .NET Core specific
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+## ASP.NET temporary files
+.vs/
+wwwroot/lib/
+node_modules/
+dist/
+bower_components/
+
+## Environment & secrets
+*.env
+*.local.json
+appsettings.Development.json
+appsettings.Local.json
+secrets.json
+
+## Logs
+*.log
+logs/
+log/
+Debug/
+dump/
+*.pid
+
+## OS-generated files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Icon?
+desktop.ini
+
+## IDEs & tools
+.vscode/
+.idea/
+*.iml
+
+## Test results
+TestResults/
+coverage/
+*.coverage
+*.coveragexml
+*.opencover.xml
+
+## NuGet
+*.nupkg
+*.snupkg
+.nuget/
+packages/
+*.nuspec
+
+## Azure / publish
+PublishProfiles/
+*.pubxml
+*.publishsettings
+
+## Backup / cache
+*.bak
+*.swp
+*.tmp
+*.temp
+~$*
+
+## JetBrains Rider & ReSharper
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+
+## Docker
+docker-compose.override.yml
+docker-compose.vs.debug.yml
+docker-compose.vs.release.yml
+
+## Misc
+*.tgz
+*.gz
+*.zip
+
+# Optional: ignore local data or calibration files
+data/
+local/

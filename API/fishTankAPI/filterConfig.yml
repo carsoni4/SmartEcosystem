@@ -1,0 +1,6 @@
+### YamlMime:ManagedReference
+apiRules:
+  - exclude:
+      type: Member
+      inherited: true
+      uidRegex: ^(Microsoft|System)\.

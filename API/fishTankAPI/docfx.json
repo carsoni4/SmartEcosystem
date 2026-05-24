@@ -1,0 +1,28 @@
+{
+  "metadata": [
+    {
+      "src": [
+        {
+          "files": ["fishTankAPI.csproj"],
+          "src": "."
+        }
+      ],
+      "dest": "api"
+    }
+  ],
+  "build": {
+    "content": [
+      { "files": ["api/**/*.yml"] },
+      { "files": ["**/*.md"] },
+      { "files": ["images/**", "styles.css"] }
+    ],
+    "dest": "_site",
+    "template": ["default"],
+    "globalMetadata": {
+      "_appName": "fishtankAPI",
+      "_appTitle": "fishtankAPI",
+      "_enableSearch": true,
+      "pdf": false
+    }
+  }
+}

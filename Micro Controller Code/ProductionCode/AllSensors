@@ -1,0 +1,143 @@
+#include <OneWire.h>
+#include <DallasTemperature.h>
+#include "DFRobot_PH.h"
+#include <EEPROM.h>
+
+#define TEMP_PIN 3
+#define PH_PIN A2
+#define TURB_PIN A5
+#define DO_PIN A0
+#define CAL1_V 801.56 //calibration voltage in mV for DO
+#define CAL1_T 21.11 //Temperature at calibration in C for dO
+
+bool tempDisconnect = false;
+bool tempError = false;
+bool phError = false;
+bool doError = false;
+bool turbError = false;
+
+float tempC, tempF, phV, phValue, turbV, doV, satV, doValue;
+uint16_t phADC, turbADC, doADC, tIndex;
+String turb;
+
+// This is a table of the saturated dissolved oxygen values for every temperature from 0 to 41 C
+const uint16_t doTable[41] = {
+  14460, 14220, 13820, 13440, 13090, 12740, 12420, 12110, 11810, 11530,
+  11260, 11010, 10770, 10530, 10300, 10080, 9860, 9660, 9460, 9270,
+  9080, 8900, 8730, 8570, 8410, 8250, 8110, 7960, 7820, 7690,
+  7560, 7430, 7300, 7180, 7070, 6950, 6840, 6730, 6630, 6530, 6410
+};
+
+DFRobot_PH ph;
+
+OneWire oneWire(TEMP_PIN);
+DallasTemperature sensors(&oneWire);
+
+void setup() {
+  Serial.begin(9600); 
+  sensors.begin();
+  ph.begin();
+}
+
+void loop() {
+// Get all values
+  readTemp();
+  readDO();
+  readPH();
+  readTurb();
+
+// Only need to print values when setting up to check that everythings working.
+  if (tempDisconnect) Serial.println("TEMP SENSOR DISCONNECTED");
+  if (tempError) Serial.println("TEMP SENSOR ERROR");
+  if (doError) Serial.println("DO SENSOR ERROR");
+  if (phError) Serial.println("pH SENSOR ERROR");
+  if (turbError) Serial.println("TURBIDITY SENSOR ERROR");
+
+  //DEBUG Stuff
+  /*Serial.print("Temp(C):");
+  Serial.print(tempC);
+  Serial.print(" | Temp(F):");
+  Serial.print(tempF);
+  
+  Serial.print(" | DO(mg/L):");
+  Serial.print(doValue);
+  
+  Serial.print(" | pH:");
+  Serial.print(phValue);
+  
+  Serial.print(" | TurbADC:");
+  Serial.print(turbADC);
+  Serial.print(" | Turb:");
+  Serial.println(turb); */
+  
+  delay(1000);
+}
+
+// Function for reading temperature sensor
+void readTemp() {
+  sensors.requestTemperatures();
+  tempC = sensors.getTempCByIndex(0);
+
+  if (tempC == -127) {
+    tempDisconnect = true;
+    tempError = false;
+  }
+  else if (tempC < -55 || tempC > 125) {
+    tempError = true;
+    tempDisconnect = false;
+  }
+  else {
+    tempError = false;
+    tempDisconnect = false;
+    tempF = sensors.getTempFByIndex(0);
+  }
+}
+
+// Function for reading DO sensor
+void readDO() {
+  doADC = analogRead(DO_PIN);
+  doV = (doADC * 5000.0) / 1023.0;
+  tIndex = (uint8_t)round(tempC); // round the temp to nearest integer because the array above uses integer indices
+  if (tIndex > 40) tIndex = 40;
+  satV = CAL1_V + 35.0 * tempC - 35.0 * CAL1_T;
+  doValue = doV * doTable[tIndex] / satV;
+  doValue = doValue / 1000;
+
+  if (doValue < 0 || doValue > 20) {
+    doError = true;
+  }
+  else {
+    doError = false;
+  }
+}
+
+// Function for reading pH sensor
+void readPH() {
+  phV = analogRead(PH_PIN) / 1023.0 * 5000;
+  phValue = ph.readPH(phV, tempC);
+
+  if (phValue < 0 || phValue > 14) {
+    phError = true;
+  }
+  else {
+    phError = false;
+  }
+}
+
+// Function for reading turbidity sensor
+void readTurb() {
+  turbADC = analogRead(TURB_PIN);
+  if (turbADC >= 600 && turbADC <= 1023) turb = "LOW";
+  else if (turbADC >= 300 && turbADC < 599) turb = "MED";
+  else turb = "HIGH";
+
+  if (turbADC < 0 || turbADC > 1023) {
+    turbError = true;
+  }
+  else {
+    turbError = false;
+  }
+}
+
+
+

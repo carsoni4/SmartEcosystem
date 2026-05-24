@@ -1,0 +1,570 @@
+/* =========================
+   MOBILE OVERRIDES
+========================= */
+@media (max-width: 768px) {
+  /* =========================
+     MOBILE NAV DROPDOWN
+  ========================= */
+  .app-layout {
+    flex-direction: column;
+  }
+
+  .app-sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+    min-height: auto;
+  }
+
+  .app-sidebar-header {
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .app-sidebar-brand {
+    min-width: 0;
+  }
+
+  .app-sidebar-menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    min-height: 2.4rem;
+    padding: 0.35rem 0.75rem;
+    border: 1px solid #4b5563;
+    border-radius: 0.5rem;
+    background: #111827;
+    color: #f3f4f6;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .app-sidebar-menu-toggle:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.4);
+  }
+
+  .app-sidebar:not(.app-sidebar-mobile-open) .app-sidebar-nav,
+  .app-sidebar:not(.app-sidebar-mobile-open) .app-sidebar-footer {
+    display: none;
+  }
+
+  .app-sidebar-mobile-open .app-sidebar-nav,
+  .app-sidebar-mobile-open .app-sidebar-footer {
+    display: flex;
+  }
+
+  .app-sidebar-nav {
+    padding: 0.75rem;
+  }
+
+  .app-sidebar-nav-top,
+  .app-sidebar-nav-bottom {
+    gap: 0.5rem;
+  }
+
+  .app-sidebar-nav-bottom {
+    margin-top: 0.75rem;
+  }
+
+  .sidebar-nav-item {
+    padding: 0.75rem;
+  }
+
+  .app-main-shell {
+    margin-left: 0;
+  }
+
+  .app-main-padding {
+    padding: 0.5rem;
+  }
+
+  .app-content-container {
+    border-radius: 0.625rem;
+    border-color: transparent;
+  }
+
+  .app-route-content {
+    padding: 0.5rem;
+  }
+
+  /* =========================
+     LOGIN & SIGNUP
+  ========================= */
+  .login-page {
+    padding: 1rem;
+  }
+
+  .login-card {
+    max-width: 100%;
+    padding: 1.25rem;
+  }
+
+  .login-title {
+    font-size: 1.25rem;
+  }
+
+  .login-subtitle {
+    font-size: 0.8rem;
+  }
+
+  .signup-page {
+    padding: 1rem;
+  }
+
+  .signup-card {
+    max-width: 100%;
+    padding: 1.25rem;
+  }
+
+  .signup-title {
+    font-size: 1.25rem;
+  }
+
+  .signup-subtitle {
+    font-size: 0.8rem;
+  }
+
+  /* =========================
+     ACCOUNT PAGE
+  ========================= */
+  .account-page {
+    padding: 0.5rem;
+    align-items: flex-start;
+  }
+
+  .account-card {
+    max-width: 100%;
+    padding: 0.75rem;
+  }
+
+  .account-title {
+    font-size: 1.4rem;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    text-align: center;
+  }
+
+  .account-avatar-wrapper {
+    margin-bottom: 1rem;
+  }
+
+  .account-avatar-frame,
+  .account-avatar {
+    width: 5rem;
+    height: 5rem;
+  }
+
+  .account-actions {
+    justify-content: center;
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: stretch;
+  }
+
+  .account-resetpassword-button,
+  .account-logout-button {
+    width: 100%;
+    margin-right: 0;
+    min-height: 2.75rem;
+  }
+
+  .account-file-help {
+    font-size: 0.65rem;
+  }
+
+  .account-message {
+    padding: 0.75rem;
+    font-size: 0.8rem;
+  }
+
+  .account-input:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  /* =========================
+     HISTORY PAGE
+  ========================= */
+  .history-page {
+    width: 100%;
+    padding: 1rem;
+    min-height: calc(100dvh - 8.5rem);
+    border-radius: 0.625rem;
+  }
+
+  .history-title {
+    font-size: 1.25rem;
+    line-height: 1.25;
+  }
+
+  /* =========================
+     SETTINGS PAGE
+  ========================= */
+  .settings-page {
+    width: 100%;
+    justify-content: stretch;
+    align-items: stretch;
+    padding: 0.5rem;
+  }
+
+  .settings-card {
+    width: 100%;
+    max-width: 100%;
+    padding: 0.75rem;
+    min-height: calc(100dvh - 8.5rem);
+    border-radius: 0.625rem;
+  }
+
+  .settings-title {
+    font-size: 1.25rem;
+  }
+
+  .settings-subtitle {
+    font-size: 0.8rem;
+    line-height: 1.35;
+    margin-bottom: 0.85rem;
+  }
+
+  .device-list-title {
+    margin-top: 1rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .tab-navigation + .device-list-title {
+    margin-top: 1rem;
+  }
+
+  .settings-input,
+  .settings-button,
+  .device-edit-input,
+  .device-action-button,
+  .device-remove-button {
+    min-height: 2.75rem;
+  }
+
+  .settings-color-control {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.5rem;
+  }
+
+  .settings-line-preview {
+    grid-column: 1 / -1;
+    height: 0.625rem;
+  }
+
+  .settings-color-input {
+    width: 100%;
+    min-width: 0;
+    min-height: 2.75rem;
+  }
+
+  .settings-color-code {
+    justify-self: end;
+    min-width: 0;
+    font-size: 0.72rem;
+  }
+
+  .settings-field {
+    margin-bottom: 0.65rem;
+  }
+
+  .settings-pair-code-value {
+    font-size: 1.8rem;
+    letter-spacing: 0.08em;
+  }
+
+  .settings-pair-code-card {
+    padding: 0.875rem;
+  }
+
+  .device-list-card {
+    padding: 0.75rem;
+    margin-top: 1rem;
+    background: #0f1720;
+    border: 1px solid rgba(255,255,255,0.03);
+    border-radius: 0.625rem;
+  }
+
+  .device-list-item {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.65rem;
+    padding: 0.75rem;
+  }
+
+  .device-list-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.5rem;
+    align-items: stretch;
+  }
+
+  .device-status-active,
+  .device-status-inactive {
+    grid-column: 1 / -1;
+    text-align: left;
+  }
+
+  .device-action-button {
+    width: 100%;
+    border-radius: 0.5rem;
+  }
+
+  /* =========================
+     TAB NAVIGATION - MOBILE
+  ========================= */
+  .tab-navigation {
+    margin: 0 -0.75rem -0.75rem -0.75rem;
+    border-bottom: 2px solid #1f2937;
+    gap: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .tab-button {
+    padding: 0.5rem 0.35rem;
+    font-size: 0.72rem;
+    min-height: 2.35rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    white-space: normal;
+    line-height: 1.2;
+  }
+
+  .device-remove-button {
+    width: 2.75rem;
+    min-width: 2.75rem;
+    justify-self: end;
+    border-radius: 0.5rem;
+  }
+
+  /* =========================
+     ADMIN PAGE
+  ========================= */
+  .admin-panel {
+    padding: 1rem;
+  }
+
+  .admin-title {
+    font-size: 1.25rem;
+  }
+
+  .admin-post-grid {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.65rem;
+  }
+
+  .admin-input-row {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .admin-input {
+    width: 100%;
+    min-height: 2.75rem;
+  }
+
+  .admin-button {
+    width: 100%;
+    min-height: 2.75rem;
+  }
+
+  .admin-card {
+    padding: 0.9rem;
+  }
+
+  .admin-sensor-list {
+    padding-left: 1rem;
+  }
+
+  /* =========================
+     TANK HEALTH CARD
+  ========================= */
+  .tank-health-card {
+    padding: 1rem;
+  }
+
+  .tank-health-title {
+    font-size: 1.1rem;
+  }
+
+  .tank-health-stat-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .tank-health-stat-label,
+  .tank-health-stat-value {
+    font-size: 0.9rem;
+  }
+
+  /* =========================
+     HOME DASHBOARD
+  ========================= */
+  .home-page-shell {
+    align-items: stretch;
+    justify-content: stretch;
+  }
+
+  .home-dashboard {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 1rem 0.25rem;
+  }
+
+  .home-topbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .home-greeting {
+    font-size: 1.4rem;
+    line-height: 1.2;
+    margin: 0;
+  }
+
+  .home-device-select-wrap {
+    width: 100%;
+  }
+
+  .home-device-select-label {
+    font-size: 0.72rem;
+    color: #e5e7eb;
+  }
+
+  .home-device-select {
+    width: 100%;
+    max-width: 100%;
+    min-height: 2.75rem;
+    font-size: 0.95rem;
+    border-color: #6b7280;
+  }
+
+  .home-main-grid {
+    gap: 0.7rem;
+  }
+
+  .home-cards-column,
+  .home-content-column {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .home-sensor-card {
+    padding: 0.75rem;
+    min-height: 3.75rem;
+  }
+
+  .home-graph-card,
+  .home-overview-card,
+  .home-image-card {
+    padding: 0.75rem;
+  }
+
+  .home-graph-canvas {
+    height: clamp(18rem, 50vh, 34rem);
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .home-detail-grid {
+    gap: 0.7rem;
+  }
+
+  .home-overview-card,
+  .home-image-card {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .home-recent-image {
+    width: 100%;
+    height: auto;
+    max-height: 52vh;
+    object-fit: contain;
+  }
+}
+
+/* =========================
+   SMALLER SCREEN OVERRIDES (for smaller than normal phones)
+========================= */
+@media (max-width: 480px) {
+  /* Global container tightening */
+  .history-page,
+  .account-page,
+  .settings-page,
+  .admin-panel {
+    padding: 0.5rem;
+  }
+
+  /* Full-height content cards */
+  .history-page,
+  .settings-card {
+    min-height: calc(100dvh - 8rem);
+  }
+
+  /* Card density */
+  .account-card,
+  .settings-card,
+  .admin-card,
+  .device-list-card {
+    padding: 0.75rem;
+  }
+
+  /* Title and metric scaling */
+  .history-title,
+  .settings-title,
+  .admin-title {
+    font-size: 1.15rem;
+  }
+
+  .settings-pair-code-value {
+    font-size: 1.5rem;
+    letter-spacing: 0.06em;
+  }
+
+  .account-title {
+    font-size: 1.2rem;
+    line-height: 1.2;
+  }
+
+  /* Keep primary and remove actions on one row */
+  .device-list-actions {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  /* Home dashboard compact mode */
+  .home-dashboard {
+    padding: 0.75rem 0;
+  }
+
+  .home-greeting {
+    font-size: 1.2rem;
+  }
+
+  .home-sensor-card {
+    padding: 0.65rem;
+  }
+
+  .home-graph-card,
+  .home-overview-card,
+  .home-image-card {
+    padding: 0.75rem;
+  }
+
+  .home-graph-canvas {
+    height: clamp(16rem, 46vh, 28rem);
+  }
+}

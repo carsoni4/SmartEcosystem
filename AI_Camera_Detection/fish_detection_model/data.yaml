@@ -1,0 +1,6 @@
+path: "C:/Users/Aden/Downloads/SE 491/sdmay26-21/AI_Camera_Detection/fish_detection_model"
+train: images/train
+val: images/val
+
+names:
+  0: orange_fish
