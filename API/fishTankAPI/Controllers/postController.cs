@@ -37,7 +37,7 @@ namespace FISHTANKAPI.Controllers
 
             var ph = new PH
             {
-                value = Math.Round(reading.phValue + 7.83, 2),
+                value = reading.phValue,
                 timestamp = unifiedTimestamp,
                 userId = userId.Value,
                 deviceId = deviceId.Value
@@ -51,7 +51,7 @@ namespace FISHTANKAPI.Controllers
             };
             var oxygen = new Oxygen
             {
-                value = Math.Round(reading.oxygenValue - 6.7, 2),
+                value = reading.oxygenValue,
                 timestamp = unifiedTimestamp,
                 userId = userId.Value,
                 deviceId = deviceId.Value
